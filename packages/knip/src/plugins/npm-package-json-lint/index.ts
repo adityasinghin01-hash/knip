@@ -22,11 +22,18 @@ const resolveConfig: ResolveConfig<NpmPkgJsonLintConfig> = (localConfig, options
   });
 };
 
+const args = {
+  binaries: ['npmPkgJsonLint'],
+  config: ['configFile'],
+  alias: { configFile: ['c'] },
+};
+
 const plugin: Plugin = {
   title,
   enablers,
   packageJsonPath,
   config,
+  args,
   resolveConfig,
 };
 

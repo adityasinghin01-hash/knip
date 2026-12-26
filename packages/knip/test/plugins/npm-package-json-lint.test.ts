@@ -12,12 +12,17 @@ test('Find dependencies with the npm-package-json-lint plugin', async () => {
 
   assert(issues.unlisted['.npmpackagejsonlintrc.json']['npm-package-json-lint-config-default']);
 
+  // The config files selected by --configFile and -c in package.json scripts are parsed like .npmpackagejsonlintrc.json:
+  assert.deepEqual(Object.keys(issues.files), []);
+  assert.deepEqual(Object.keys(issues.devDependencies['package.json']), ['npm-package-json-lint']);
+
   assert.deepEqual(counters, {
     ...baseCounters,
+    binaries: 1,
     devDependencies: 1,
     unlisted: 1,
-    processed: 0,
-    total: 0,
+    processed: 2,
+    total: 2,
   });
 });
 

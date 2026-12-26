@@ -1,6 +1,12 @@
 {
   "name": "@plugins/npm-package-json-lint",
+  "scripts": {
+    "lint:package-json": "npmPkgJsonLint --configFile ./.packagerc.js .",
+    "lint:packages": "npmPkgJsonLint -c config/packagejsonlint.config.js packages"
+  },
   "devDependencies": {
-    "npm-package-json-lint": "*"
+    "npm-package-json-lint": "*",
+    "npm-package-json-lint-config-packages": "*",
+    "npm-package-json-lint-config-strict": "*"
   }
 }
